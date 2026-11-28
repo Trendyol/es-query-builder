@@ -48,3 +48,16 @@ func correctType(b any) (any, bool) {
 	}
 	return b, true
 }
+
+// grow ensures values has enough capacity for additional elements while preserving
+// its current length and contents. It returns values unchanged when the existing
+// capacity is sufficient; otherwise, it allocates and returns a larger slice.
+func grow[T ~[]any](values T, additional int) T {
+	needed := len(values) + additional
+	if needed <= cap(values) {
+		return values
+	}
+	grown := make(T, len(values), needed)
+	copy(grown, values)
+	return grown
+}

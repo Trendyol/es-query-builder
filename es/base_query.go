@@ -148,6 +148,7 @@ func (o Object) SourceIncludes(fields ...string) Object {
 	if !ok {
 		includes = make(Array, 0, len(fields))
 	}
+	includes = grow(includes, len(fields))
 	for i := 0; i < len(fields); i++ {
 		includes = append(includes, fields[i])
 	}
@@ -185,6 +186,7 @@ func (o Object) SourceExcludes(fields ...string) Object {
 	if !exists {
 		excludes = make(Array, 0, len(fields))
 	}
+	excludes = grow(excludes, len(fields))
 	for i := 0; i < len(fields); i++ {
 		excludes = append(excludes, fields[i])
 	}

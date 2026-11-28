@@ -144,6 +144,48 @@ func Test_Bool_should_have_Should_method(t *testing.T) {
 	assert.NotNil(t, b.Should)
 }
 
+func Test_Bool_clause_methods_should_append_to_existing_items(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name  string
+		apply func(es.BoolType, ...any) es.BoolType
+		count func(es.BoolType) int
+	}{
+		{
+			name:  "filter",
+			apply: es.BoolType.Filter,
+			count: func(b es.BoolType) int { return len(b["filter"].(es.FilterType)) },
+		},
+		{
+			name:  "must",
+			apply: es.BoolType.Must,
+			count: func(b es.BoolType) int { return len(b["must"].(es.MustType)) },
+		},
+		{
+			name:  "must_not",
+			apply: es.BoolType.MustNot,
+			count: func(b es.BoolType) int { return len(b["must_not"].(es.MustNotType)) },
+		},
+		{
+			name:  "should",
+			apply: es.BoolType.Should,
+			count: func(b es.BoolType) int { return len(b["should"].(es.ShouldType)) },
+		},
+	}
+
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			query := test.apply(es.Bool(), es.Term("first", 1))
+			query = test.apply(query, es.Term("second", 2), nil, es.Term("third", 3))
+
+			if count := test.count(query); count != 3 {
+				t.Fatalf("expected 3 clauses, got %d", count)
+			}
+		})
+	}
+}
+
 ////   Bool.Filter   ////
 
 func Test_Filter_method_should_return_boolType(t *testing.T) {

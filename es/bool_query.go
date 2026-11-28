@@ -126,6 +126,7 @@ func (b BoolType) Filter(items ...any) BoolType {
 	if !ok {
 		filter = make(FilterType, 0, len(items))
 	}
+	filter = grow(filter, len(items))
 	for i := 0; i < len(items); i++ {
 		if field, fOk := correctType(items[i]); fOk {
 			filter = append(filter, field)
@@ -161,6 +162,7 @@ func (b BoolType) Must(items ...any) BoolType {
 	if !ok {
 		must = make(MustType, 0, len(items))
 	}
+	must = grow(must, len(items))
 	for i := 0; i < len(items); i++ {
 		if field, fOk := correctType(items[i]); fOk {
 			must = append(must, field)
@@ -196,6 +198,7 @@ func (b BoolType) MustNot(items ...any) BoolType {
 	if !ok {
 		mustNot = make(MustNotType, 0, len(items))
 	}
+	mustNot = grow(mustNot, len(items))
 	for i := 0; i < len(items); i++ {
 		if field, fOk := correctType(items[i]); fOk {
 			mustNot = append(mustNot, field)
@@ -231,6 +234,7 @@ func (b BoolType) Should(items ...any) BoolType {
 	if !ok {
 		should = make(ShouldType, 0, len(items))
 	}
+	should = grow(should, len(items))
 	for i := 0; i < len(items); i++ {
 		if field, fOk := correctType(items[i]); fOk {
 			should = append(should, field)

@@ -70,7 +70,7 @@ func (o Object) Query(queryClause any) Object {
 }
 
 func reduceAggs(aggs []aggsType) Object {
-	aggregates := Object{}
+	aggregates := make(Object, len(aggs))
 	for _, agg := range aggs {
 		for key, value := range agg {
 			aggregates[key] = value
