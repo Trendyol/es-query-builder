@@ -116,9 +116,21 @@ func Test_Boosting_should_serialize_negative_boost_boundaries(t *testing.T) {
 		negativeBoost float64
 		expected      string
 	}{
-		{name: "zero", negativeBoost: 0, expected: "{\"query\":{\"boosting\":{\"negative\":{\"match_none\":{}},\"negative_boost\":0,\"positive\":{\"match_all\":{}}}}}"},
-		{name: "fraction", negativeBoost: 0.5, expected: "{\"query\":{\"boosting\":{\"negative\":{\"match_none\":{}},\"negative_boost\":0.5,\"positive\":{\"match_all\":{}}}}}"},
-		{name: "one", negativeBoost: 1, expected: "{\"query\":{\"boosting\":{\"negative\":{\"match_none\":{}},\"negative_boost\":1,\"positive\":{\"match_all\":{}}}}}"},
+		{
+			name:          "zero",
+			negativeBoost: 0,
+			expected:      "{\"query\":{\"boosting\":{\"negative\":{\"match_none\":{}},\"negative_boost\":0,\"positive\":{\"match_all\":{}}}}}",
+		},
+		{
+			name:          "fraction",
+			negativeBoost: 0.5,
+			expected:      "{\"query\":{\"boosting\":{\"negative\":{\"match_none\":{}},\"negative_boost\":0.5,\"positive\":{\"match_all\":{}}}}}",
+		},
+		{
+			name:          "one",
+			negativeBoost: 1,
+			expected:      "{\"query\":{\"boosting\":{\"negative\":{\"match_none\":{}},\"negative_boost\":1,\"positive\":{\"match_all\":{}}}}}",
+		},
 	}
 
 	for _, test := range tests {
@@ -154,6 +166,7 @@ func Test_Boosting_Boost_should_create_json_with_boost_field(t *testing.T) {
 
 	// When Then
 	bodyJSON := assert.MarshalWithoutError(t, query)
+	// nolint:golint,lll
 	assert.Equal(t, "{\"query\":{\"boosting\":{\"boost\":1.5,\"negative\":{\"match_none\":{}},\"negative_boost\":0.2,\"positive\":{\"match_all\":{}}}}}", bodyJSON)
 }
 
@@ -176,6 +189,7 @@ func Test_Boosting_Name_should_create_json_with_name_field(t *testing.T) {
 
 	// When Then
 	bodyJSON := assert.MarshalWithoutError(t, query)
+	// nolint:golint,lll
 	assert.Equal(t, "{\"query\":{\"boosting\":{\"_name\":\"demote_archived\",\"negative\":{\"match_none\":{}},\"negative_boost\":0.2,\"positive\":{\"match_all\":{}}}}}", bodyJSON)
 }
 
