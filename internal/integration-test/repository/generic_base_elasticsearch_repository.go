@@ -206,7 +206,7 @@ func (repository *baseGenericRepository[ID, T]) BulkInsert(ctx context.Context, 
 	if res.IsError() {
 		return fmt.Errorf("#%s - bulk insert request returned error: %s", repository.RepositoryName, res.String())
 	}
-	return nil
+	return bulkItemError(repository.RepositoryName, "bulk insert", res)
 }
 
 func (repository *baseGenericRepository[ID, T]) Delete(ctx context.Context, docID ID) error {
@@ -279,6 +279,19 @@ func (repository *baseGenericRepository[ID, T]) BulkDelete(ctx context.Context, 
 	}
 	if res.IsError() {
 		return fmt.Errorf("#%s - bulk delete request returned error: %s", repository.RepositoryName, res.String())
+	}
+	return bulkItemError(repository.RepositoryName, "bulk delete", res)
+}
+
+func bulkItemError(repositoryName string, operation string, res *esapi.Response) error {
+	var bulkResponse struct {
+		Errors bool `json:"errors"`
+	}
+	if err := json.NewDecoder(res.Body).Decode(&bulkResponse); err != nil {
+		return fmt.Errorf("#%s - failed to decode %s response: %w", repositoryName, operation, err)
+	}
+	if bulkResponse.Errors {
+		return fmt.Errorf("#%s - %s request returned item errors", repositoryName, operation)
 	}
 	return nil
 }
