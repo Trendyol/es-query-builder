@@ -24,7 +24,7 @@ const (
 	ElasticsearchImage_v8_11_4  = "docker.elastic.co/elasticsearch/elasticsearch:8.11.4"
 	ElasticsearchImage_v8_13_4  = "docker.elastic.co/elasticsearch/elasticsearch:8.13.4"
 	ElasticsearchImage_v8_15_0  = "docker.elastic.co/elasticsearch/elasticsearch:8.15.0"
-	ElasticsearchImage_v8_17_18 = "docker.elastic.co/elasticsearch/elasticsearch:8.17.10"
+	ElasticsearchImage_v8_17_10 = "docker.elastic.co/elasticsearch/elasticsearch:8.17.10"
 
 	// v9
 	ElasticsearchImage_v9_0_0 = "docker.elastic.co/elasticsearch/elasticsearch:9.0.0"
