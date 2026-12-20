@@ -28,6 +28,19 @@ func Test_ScriptQuery_should_create_json_with_script_field_inside_query(t *testi
 	assert.Equal(t, "{\"query\":{\"script\":{\"script\":{\"lang\":\"painless\",\"source\":\"src\"}}}}", bodyJSON)
 }
 
+func Test_ScriptQuery_should_not_marshal_nil_script_as_null(t *testing.T) {
+	t.Parallel()
+	// Given
+	query := es.NewQuery(
+		es.ScriptQuery(nil),
+	)
+
+	// When Then
+	assert.NotNil(t, query)
+	bodyJSON := assert.MarshalWithoutError(t, query)
+	assert.Equal(t, "{\"query\":{\"script\":{}}}", bodyJSON)
+}
+
 func Test_ScriptQuery_method_should_create_scriptQueryType(t *testing.T) {
 	t.Parallel()
 	// Given
