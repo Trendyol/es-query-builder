@@ -28,6 +28,15 @@ type BaseGenericRepository[ID comparable, T any] interface {
 	BulkDelete(ctx context.Context, documentIDs ...ID) error
 }
 
+func closeResponse(res *esapi.Response) {
+	if res == nil || res.Body == nil {
+		return
+	}
+	if err := res.Body.Close(); err != nil {
+		panic(err)
+	}
+}
+
 func mapToReader[T any](object T) io.Reader {
 	pipeReader, pipeWriter := io.Pipe()
 	go func() {
@@ -86,14 +95,10 @@ func (repository *baseGenericRepository[ID, T]) Search(ctx context.Context, quer
 		repository.Client.Search.WithIndex(repository.baseRepository.IndexName),
 		repository.Client.Search.WithBody(mapToReader(query)),
 	)
-	defer func() {
-		if err = res.Body.Close(); err != nil {
-			panic(err)
-		}
-	}()
 	if err != nil {
 		return nil, fmt.Errorf("#%s/Search - failed to execute search request: %w", repository.RepositoryName, err)
 	}
+	defer closeResponse(res)
 	if res.StatusCode != http.StatusOK {
 		return nil, fmt.Errorf("#%s/Search - unexpected status code %d: %s", repository.RepositoryName, res.StatusCode, res.String())
 	}
@@ -149,14 +154,10 @@ func (repository *baseGenericRepository[ID, T]) Insert(ctx context.Context, docu
 	}
 
 	res, err := request.Do(ctx, repository.Client)
-	defer func() {
-		if err = res.Body.Close(); err != nil {
-			panic(err)
-		}
-	}()
 	if err != nil {
 		return fmt.Errorf("#%s - failed to execute insert request: %w", repository.RepositoryName, err)
 	}
+	defer closeResponse(res)
 	if res.IsError() {
 		return fmt.Errorf("#%s - insert request returned error: %s", repository.RepositoryName, res.String())
 	}
@@ -195,14 +196,10 @@ func (repository *baseGenericRepository[ID, T]) BulkInsert(ctx context.Context, 
 	}
 
 	res, err := request.Do(ctx, repository.Client)
-	defer func() {
-		if err = res.Body.Close(); err != nil {
-			panic(err)
-		}
-	}()
 	if err != nil {
 		return fmt.Errorf("#%s - failed to execute bulk insert request: %w", repository.RepositoryName, err)
 	}
+	defer closeResponse(res)
 	if res.IsError() {
 		return fmt.Errorf("#%s - bulk insert request returned error: %s", repository.RepositoryName, res.String())
 	}
@@ -215,14 +212,10 @@ func (repository *baseGenericRepository[ID, T]) Delete(ctx context.Context, docI
 		DocumentID: fmt.Sprintf("%v", docID),
 	}
 	res, err := request.Do(ctx, repository.Client)
-	defer func() {
-		if err = res.Body.Close(); err != nil {
-			panic(err)
-		}
-	}()
 	if err != nil {
 		return fmt.Errorf("#%s - failed to execute delete request: %w", repository.RepositoryName, err)
 	}
+	defer closeResponse(res)
 	if res.IsError() {
 		return fmt.Errorf("#%s - delete request returned error: %s", repository.RepositoryName, res.String())
 	}
@@ -235,14 +228,10 @@ func (repository *baseGenericRepository[ID, T]) DeleteByQuery(ctx context.Contex
 		Body:  mapToReader(query),
 	}
 	res, err := request.Do(ctx, repository.Client)
-	defer func() {
-		if err = res.Body.Close(); err != nil {
-			panic(err)
-		}
-	}()
 	if err != nil {
 		return fmt.Errorf("#%s - failed to execute delete by query request: %w", repository.RepositoryName, err)
 	}
+	defer closeResponse(res)
 	if res.IsError() {
 		return fmt.Errorf("#%s - delete by query request returned error: %s", repository.RepositoryName, res.String())
 	}
@@ -269,14 +258,10 @@ func (repository *baseGenericRepository[ID, T]) BulkDelete(ctx context.Context, 
 	}
 
 	res, err := request.Do(ctx, repository.Client)
-	defer func() {
-		if err = res.Body.Close(); err != nil {
-			panic(err)
-		}
-	}()
 	if err != nil {
 		return fmt.Errorf("#%s - failed to execute bulk delete request: %w", repository.RepositoryName, err)
 	}
+	defer closeResponse(res)
 	if res.IsError() {
 		return fmt.Errorf("#%s - bulk delete request returned error: %s", repository.RepositoryName, res.String())
 	}
