@@ -78,7 +78,8 @@ func (term termAggType) Missing(missing any) termAggType {
 
 // Script sets a script to compute dynamic bucket values instead of using a field.
 //
-// The script belongs on each terms entry of a multi_terms aggregation.
+// Elasticsearch rejects a multi_terms entry that sets both field and script,
+// so Script replaces the field on that term entry.
 //
 // Example usage:
 //
@@ -91,6 +92,7 @@ func (term termAggType) Missing(missing any) termAggType {
 //
 //	An es.termAggType object with the "script" field set.
 func (term termAggType) Script(script scriptType) termAggType {
+	delete(term, "field")
 	term["script"] = script
 	return term
 }

@@ -118,7 +118,7 @@ func Test_Script_should_add_script_field_into_TermAgg(t *testing.T) {
 	assert.NotNil(t, a)
 	bodyJSON := assert.MarshalWithoutError(t, a)
 	// nolint:golint,lll
-	assert.Equal(t, "{\"multi_terms\":{\"terms\":[{\"field\":\"price\"},{\"field\":\"stock\",\"script\":{\"id\":\"id_12345\",\"lang\":\"painless\"}}]}}", bodyJSON)
+	assert.Equal(t, "{\"multi_terms\":{\"terms\":[{\"field\":\"price\"},{\"script\":{\"id\":\"id_12345\",\"lang\":\"painless\"}}]}}", bodyJSON)
 }
 
 func Test_MultiTermsAgg_should_have_Size_method(t *testing.T) {
