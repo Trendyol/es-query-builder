@@ -68,12 +68,12 @@ func (t termsType) Boost(boost float64) termsType {
 // Parameters:
 //   - key: A string representing the field name for the terms query.
 //   - values: A slice of values to be searched for in the specified field.
-//     The type is generic.
+//     The type is limited to JSON-marshalable primitives.
 //
 // Returns:
 //
 //	An es.termsType object containing the specified terms query.
-func TermsArray[T any](key string, values []T) termsType {
+func TermsArray[T primitive](key string, values []T) termsType {
 	return termsType{
 		"terms": Object{
 			key: values,
@@ -103,7 +103,7 @@ func TermsArray[T any](key string, values []T) termsType {
 // Returns:
 //
 //	An es.termsType object if the condition is true; otherwise, nil.
-func TermsFunc[T any](key string, values []T, f func(key string, values []T) bool) termsType {
+func TermsFunc[T primitive](key string, values []T, f func(key string, values []T) bool) termsType {
 	if !f(key, values) {
 		return nil
 	}
@@ -128,7 +128,7 @@ func TermsFunc[T any](key string, values []T, f func(key string, values []T) boo
 // Returns:
 //
 //	An es.termsType object if the condition is true; otherwise, nil.
-func TermsIf[T any](key string, values []T, condition bool) termsType {
+func TermsIf[T primitive](key string, values []T, condition bool) termsType {
 	if !condition {
 		return nil
 	}
