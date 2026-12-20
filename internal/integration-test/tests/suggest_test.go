@@ -82,7 +82,7 @@ func (s *testSuite) Test_it_should_return_completion_suggestions() {
 		},
 	}
 
-	s.FooElasticsearchRepository.BulkInsert(s.TestContext, nike, adidas, puma)
+	assert.Nil(s.T(), s.FooElasticsearchRepository.BulkInsert(s.TestContext, nike, adidas, puma))
 	tests.WaitExists(s.TestContext, s.FooElasticsearchRepository, nike.ID)
 	tests.WaitExists(s.TestContext, s.FooElasticsearchRepository, adidas.ID)
 	tests.WaitExists(s.TestContext, s.FooElasticsearchRepository, puma.ID)
@@ -120,7 +120,7 @@ func (s *testSuite) Test_it_should_return_completion_suggestions() {
 	assert.Greater(s.T(), len(suggestions[0].Options), 0)
 	assert.Contains(s.T(), suggestions[0].Options[0].Text, "nike")
 
-	s.FooElasticsearchRepository.BulkDelete(s.TestContext, nike.ID, adidas.ID, puma.ID)
+	assert.Nil(s.T(), s.FooElasticsearchRepository.BulkDelete(s.TestContext, nike.ID, adidas.ID, puma.ID))
 }
 
 func (s *testSuite) Test_it_should_return_phrase_suggestions() {

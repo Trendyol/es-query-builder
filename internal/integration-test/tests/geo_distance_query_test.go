@@ -27,7 +27,7 @@ func (s *testSuite) Test_it_should_return_documents_that_filtered_by_geo_distanc
 		},
 	}
 
-	s.FooElasticsearchRepository.BulkInsert(s.TestContext, nearby, far)
+	assert.Nil(s.T(), s.FooElasticsearchRepository.BulkInsert(s.TestContext, nearby, far))
 	tests.WaitExists(s.TestContext, s.FooElasticsearchRepository, nearby.ID)
 	tests.WaitExists(s.TestContext, s.FooElasticsearchRepository, far.ID)
 
@@ -43,5 +43,5 @@ func (s *testSuite) Test_it_should_return_documents_that_filtered_by_geo_distanc
 	assert.Equal(s.T(), 1, len(result))
 	assert.Equal(s.T(), "kadikoy", result["10"].Foo)
 
-	s.FooElasticsearchRepository.BulkDelete(s.TestContext, nearby.ID, far.ID)
+	assert.Nil(s.T(), s.FooElasticsearchRepository.BulkDelete(s.TestContext, nearby.ID, far.ID))
 }

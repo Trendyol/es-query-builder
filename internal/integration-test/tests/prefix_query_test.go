@@ -14,7 +14,7 @@ func (s *testSuite) Test_it_should_return_documents_that_filtered_by_prefix_quer
 	tyWatch := model.FooDocument{ID: "20", Foo: "TY-watch"}
 	other := model.FooDocument{ID: "30", Foo: "XX-bag"}
 
-	s.FooElasticsearchRepository.BulkInsert(s.TestContext, tyPhone, tyWatch, other)
+	assert.Nil(s.T(), s.FooElasticsearchRepository.BulkInsert(s.TestContext, tyPhone, tyWatch, other))
 	tests.WaitExists(s.TestContext, s.FooElasticsearchRepository, tyPhone.ID)
 	tests.WaitExists(s.TestContext, s.FooElasticsearchRepository, tyWatch.ID)
 	tests.WaitExists(s.TestContext, s.FooElasticsearchRepository, other.ID)
@@ -30,5 +30,5 @@ func (s *testSuite) Test_it_should_return_documents_that_filtered_by_prefix_quer
 	assert.Equal(s.T(), "TY-phone", result["10"].Foo)
 	assert.Equal(s.T(), "TY-watch", result["20"].Foo)
 
-	s.FooElasticsearchRepository.BulkDelete(s.TestContext, tyPhone.ID, tyWatch.ID, other.ID)
+	assert.Nil(s.T(), s.FooElasticsearchRepository.BulkDelete(s.TestContext, tyPhone.ID, tyWatch.ID, other.ID))
 }

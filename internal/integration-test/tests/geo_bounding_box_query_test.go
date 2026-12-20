@@ -27,7 +27,7 @@ func (s *testSuite) Test_it_should_return_documents_that_filtered_by_geo_boundin
 		},
 	}
 
-	s.FooElasticsearchRepository.BulkInsert(s.TestContext, inside, outside)
+	assert.Nil(s.T(), s.FooElasticsearchRepository.BulkInsert(s.TestContext, inside, outside))
 	tests.WaitExists(s.TestContext, s.FooElasticsearchRepository, inside.ID)
 	tests.WaitExists(s.TestContext, s.FooElasticsearchRepository, outside.ID)
 
@@ -44,5 +44,5 @@ func (s *testSuite) Test_it_should_return_documents_that_filtered_by_geo_boundin
 	assert.Equal(s.T(), 1, len(result))
 	assert.Equal(s.T(), "taksim", result["10"].Foo)
 
-	s.FooElasticsearchRepository.BulkDelete(s.TestContext, inside.ID, outside.ID)
+	assert.Nil(s.T(), s.FooElasticsearchRepository.BulkDelete(s.TestContext, inside.ID, outside.ID))
 }
