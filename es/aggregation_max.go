@@ -110,25 +110,6 @@ func (max maxAggType) Meta(key string, value any) maxAggType {
 	return max
 }
 
-// Aggs adds sub-aggregations to the max aggregation.
-//
-// This allows performing additional calculations on top of the max aggregation.
-//
-// Example usage:
-//
-//	agg := es.MaxAgg("price").Aggs(es.Agg("price_distribution", es.HistogramAgg("price", 10)))
-//	// agg now contains an es.maxAggType object with a histogram sub-aggregation.
-//
-// Parameters:
-//   - aggs: A variadic list of aggsType representing the sub-aggregations.
-//
-// Returns:
-//
-//	An es.maxAggType object with the specified sub-aggregations added.
-func (max maxAggType) Aggs(aggs ...aggsType) maxAggType {
-	return genericPutAggsInRoot(max, aggs)
-}
-
 func (max maxAggType) putInTheField(key string, value any) maxAggType {
 	return genericPutInTheField(max, "max", key, value)
 }

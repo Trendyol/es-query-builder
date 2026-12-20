@@ -79,22 +79,6 @@ func (vc valueCountAggType) Meta(key string, value any) valueCountAggType {
 	return vc
 }
 
-// Aggs adds sub-aggregations to the value_count aggregation.
-//
-// Example usage:
-//
-//	agg := es.ValueCountAgg("price").Aggs(es.Agg("by_category", es.TermsAgg("category")))
-//
-// Parameters:
-//   - aggs: A variadic list of es.aggsType representing the sub-aggregations.
-//
-// Returns:
-//
-//	An es.valueCountAggType object with the specified sub-aggregations added.
-func (vc valueCountAggType) Aggs(aggs ...aggsType) valueCountAggType {
-	return genericPutAggsInRoot(vc, aggs)
-}
-
 func (vc valueCountAggType) putInTheField(key string, value any) valueCountAggType {
 	return genericPutInTheField(vc, "value_count", key, value)
 }

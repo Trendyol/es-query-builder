@@ -103,24 +103,6 @@ func (sum sumAggType) Meta(key string, value any) sumAggType {
 	return sum
 }
 
-// Aggs adds sub-aggregations to the sum aggregation.
-//
-// Example usage:
-//
-//	sumAgg := es.SumAgg("price").Aggs(
-//	    es.Agg("max_price", es.MaxAgg("price")),
-//	)
-//
-// Parameters:
-//   - aggs: A variadic list of sub-aggregations.
-//
-// Returns:
-//
-//	A modified sumAggType containing the nested aggregations.
-func (sum sumAggType) Aggs(aggs ...aggsType) sumAggType {
-	return genericPutAggsInRoot(sum, aggs)
-}
-
 func (sum sumAggType) putInTheField(key string, value any) sumAggType {
 	return genericPutInTheField(sum, "sum", key, value)
 }

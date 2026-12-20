@@ -102,24 +102,6 @@ func (stats statsAggType) Meta(key string, value any) statsAggType {
 	return stats
 }
 
-// Aggs adds sub-aggregations to the stats' aggregation.
-//
-// Example usage:
-//
-//	statsAgg := es.StatsAgg("price").Aggs(
-//	    es.Agg("max_price", es.MaxAgg("price")),
-//	)
-//
-// Parameters:
-//   - aggs: A variadic list of sub-aggregations.
-//
-// Returns:
-//
-//	An emodified es.statsAggType containing the nested aggregations.
-func (stats statsAggType) Aggs(aggs ...aggsType) statsAggType {
-	return genericPutAggsInRoot(stats, aggs)
-}
-
 func (stats statsAggType) putInTheField(key string, value any) statsAggType {
 	return genericPutInTheField(stats, "stats", key, value)
 }

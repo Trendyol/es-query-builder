@@ -116,24 +116,6 @@ func (avg avgAggType) Meta(key string, value any) avgAggType {
 	return avg
 }
 
-// Aggs adds sub-aggregations to the average aggregation. This method allows you to perform further
-// aggregation operations on the result of the average aggregation.
-//
-// Example usage:
-//
-//	agg := es.AvgAgg("price").Aggs(es.Agg("category_price", es.TermsAgg("category")))
-//	// agg now contains an avgAggType object with a sub-aggregation for the "category" field.
-//
-// Parameters:
-//   - aggs: A variadic list of es.aggsType representing the sub-aggregations to apply.
-//
-// Returns:
-//
-//	An es.avgAggType object with the specified sub-aggregations added.
-func (avg avgAggType) Aggs(aggs ...aggsType) avgAggType {
-	return genericPutAggsInRoot(avg, aggs)
-}
-
 func (avg avgAggType) putInTheField(key string, value any) avgAggType {
 	return genericPutInTheField(avg, "avg", key, value)
 }
