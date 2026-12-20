@@ -92,6 +92,9 @@ func (term termAggType) Missing(missing any) termAggType {
 //
 //	An es.termAggType object with the "script" field set.
 func (term termAggType) Script(script scriptType) termAggType {
+	if script == nil {
+		return term
+	}
 	delete(term, "field")
 	term["script"] = script
 	return term
