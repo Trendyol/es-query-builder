@@ -22,13 +22,20 @@ type termAggType Object
 //	agg := es.MultiTermsAgg(es.TermAgg("category"), es.TermAgg("brand"))
 //	// agg now contains an multiTermsAggType object that groups documents by category and brand.
 //
+// Elasticsearch requires at least two terms entries.
+//
 // Parameters:
-//   - terms: A variadic list of term aggregations defining the fields for bucketing.
+//   - first: The first term aggregation defining a field or script for bucketing.
+//   - second: The second term aggregation defining a field or script for bucketing.
+//   - rest: Additional term aggregations defining more fields or scripts for bucketing.
 //
 // Returns:
 //
 //	An es.multiTermsAggType object representing the multi-terms aggregation.
-func MultiTermsAgg(terms ...termAggType) multiTermsAggType {
+func MultiTermsAgg(first termAggType, second termAggType, rest ...termAggType) multiTermsAggType {
+	terms := make([]termAggType, 0, 2+len(rest))
+	terms = append(terms, first, second)
+	terms = append(terms, rest...)
 	return multiTermsAggType{
 		"multi_terms": Object{
 			"terms": terms,
@@ -94,7 +101,7 @@ func (multiTerms multiTermsAggType) Script(script scriptType) multiTermsAggType 
 //
 // Example usage:
 //
-//	agg := es.MultiTermsAgg(es.TermAgg("category")).Size(10)
+//	agg := es.MultiTermsAgg(es.TermAgg("category"), es.TermAgg("brand")).Size(10)
 //	// Limits the number of buckets to 10.
 //
 // Parameters:
@@ -127,7 +134,7 @@ func (multiTerms multiTermsAggType) IgnoreUnmapped(ignoreUnmapped bool) multiTer
 //
 // Example usage:
 //
-//	agg := es.MultiTermsAgg(es.TermAgg("category")).ShardSize(1000)
+//	agg := es.MultiTermsAgg(es.TermAgg("category"), es.TermAgg("brand")).ShardSize(1000)
 //
 // Parameters:
 //   - shardSize: The number of term buckets per shard.
@@ -175,7 +182,7 @@ func (multiTerms multiTermsAggType) Exclude(exclude ...string) multiTermsAggType
 //
 // Example usage:
 //
-//	agg := es.MultiTermsAgg(es.TermAgg("category")).MinDocCount(5)
+//	agg := es.MultiTermsAgg(es.TermAgg("category"), es.TermAgg("brand")).MinDocCount(5)
 //	// Only includes terms that appear in at least 5 documents.
 //
 // Parameters:
@@ -208,7 +215,7 @@ func (multiTerms multiTermsAggType) ExecutionHint(executionHint ExecutionHint.Ex
 //
 // Example usage:
 //
-//	agg := es.MultiTermsAgg(es.TermAgg("category")).CollecMode(CollectMode.BreadthFirst)
+//	agg := es.MultiTermsAgg(es.TermAgg("category"), es.TermAgg("brand")).CollecMode(CollectMode.BreadthFirst)
 //
 // Parameters:
 //   - collectMode: The collection mode (e.g., "depth_first", "breadth_first").
@@ -224,7 +231,7 @@ func (multiTerms multiTermsAggType) CollectMode(collectMode CollectMode.CollectM
 //
 // Example usage:
 //
-//	agg := es.MultiTermsAgg(es.TermAgg("category")).Order(es.Order("_count", "desc"))
+//	agg := es.MultiTermsAgg(es.TermAgg("category"), es.TermAgg("brand")).Order(es.Order("_count", "desc"))
 //
 // Parameters:
 //   - orders: A variadic list of ordering rules.
@@ -245,7 +252,7 @@ func (multiTerms multiTermsAggType) Order(orders ...aggOrder) multiTermsAggType 
 //
 // Example usage:
 //
-//	agg := es.MultiTermsAgg(es.TermAgg("category")).Meta("description", "Multi-terms aggregation")
+//	agg := es.MultiTermsAgg(es.TermAgg("category"), es.TermAgg("brand")).Meta("description", "Multi-terms aggregation")
 //
 // Parameters:
 //   - key: Metadata key.
@@ -268,7 +275,7 @@ func (multiTerms multiTermsAggType) Meta(key string, value any) multiTermsAggTyp
 //
 // Example usage:
 //
-//	agg := es.MultiTermsAgg(es.TermAgg("category")).Aggs(es.Agg("avg_price", es.AvgAgg("price")))
+//	agg := es.MultiTermsAgg(es.TermAgg("category"), es.TermAgg("brand")).Aggs(es.Agg("avg_price", es.AvgAgg("price")))
 //
 // Parameters:
 //   - aggs: A variadic list of aggsType representing sub-aggregations.
