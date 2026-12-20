@@ -129,8 +129,14 @@ func (s *testSuite) createIndexRequest(indexName string, index repository.Elasti
 		Index: indexName,
 		Body:  indexBody,
 	}
-	if _, err = indicesRequest.Do(s.TestContext, s.ESClient); err != nil {
+	res, err := indicesRequest.Do(s.TestContext, s.ESClient)
+	if err != nil {
 		fmt.Printf("#createIndexRequest - error creating index. err %s\n", err.Error())
+		s.T().FailNow()
+	}
+	defer res.Body.Close()
+	if res.IsError() {
+		fmt.Printf("#createIndexRequest - error creating index. status %d: %s\n", res.StatusCode, res.String())
 		s.T().FailNow()
 	}
 }
