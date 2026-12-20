@@ -137,6 +137,13 @@ func (repository *baseGenericRepository[ID, T]) Exists(ctx context.Context, docu
 		}
 		return false, err
 	}
+	defer func() {
+		if res != nil && res.Body != nil {
+			if closeErr := res.Body.Close(); closeErr != nil {
+				panic(closeErr)
+			}
+		}
+	}()
 	return res.StatusCode == http.StatusOK, nil
 }
 
