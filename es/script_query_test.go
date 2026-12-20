@@ -31,7 +31,7 @@ func Test_ScriptQuery_should_create_json_with_script_field_inside_query(t *testi
 func Test_ScriptQuery_method_should_create_scriptQueryType(t *testing.T) {
 	t.Parallel()
 	// Given
-	scriptQuery := es.ScriptQuery(es.ScriptSource("src", ScriptLanguage.Java))
+	scriptQuery := es.ScriptQuery(es.ScriptSource("src", ScriptLanguage.Painless))
 
 	// Then
 	assert.NotNil(t, scriptQuery)
