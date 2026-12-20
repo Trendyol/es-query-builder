@@ -98,29 +98,6 @@ func Test_Multi_Match_Operator_should_create_json_with_operator_field_inside_mul
 	assert.Equal(t, "{\"query\":{\"multi_match\":{\"operator\":\"and\",\"query\":\"Folder\"}}}", bodyJSON)
 }
 
-func Test_Multi_Match_should_have_CutoffFrequency_method(t *testing.T) {
-	t.Parallel()
-	// Given
-	match := es.MultiMatch("value")
-
-	// When Then
-	assert.NotNil(t, match.CutoffFrequency)
-}
-
-func Test_Multi_Match_CutoffFrequency_should_create_json_with_cutoff_frequency_field_inside_multi_match(t *testing.T) {
-	t.Parallel()
-	// Given
-	query := es.NewQuery(
-		es.MultiMatch("Folder").
-			CutoffFrequency(0.0001),
-	)
-
-	// When Then
-	assert.NotNil(t, query)
-	bodyJSON := assert.MarshalWithoutError(t, query)
-	assert.Equal(t, "{\"query\":{\"multi_match\":{\"cutoff_frequency\":0.0001,\"query\":\"Folder\"}}}", bodyJSON)
-}
-
 func Test_Multi_Match_should_have_Fields_method(t *testing.T) {
 	t.Parallel()
 	// Given
@@ -429,7 +406,6 @@ func Test_Multi_Match_should_create_json_with_match_field_inside_query(t *testin
 			Analyzer("standart").
 			Boost(2.14).
 			Operator(Operator.Or).
-			CutoffFrequency(0.241).
 			Fuzziness("AUTO").
 			FuzzyRewrite("constant_score").
 			FuzzyTranspositions(true).
@@ -448,5 +424,5 @@ func Test_Multi_Match_should_create_json_with_match_field_inside_query(t *testin
 	assert.NotNil(t, query)
 	bodyJSON := assert.MarshalWithoutError(t, query)
 	// nolint:golint,lll
-	assert.Equal(t, "{\"query\":{\"multi_match\":{\"analyzer\":\"standart\",\"auto_generate_synonyms_phrase_query\":true,\"boost\":2.14,\"cutoff_frequency\":0.241,\"fuzziness\":\"AUTO\",\"fuzzy_rewrite\":\"constant_score\",\"fuzzy_transpositions\":true,\"lenient\":true,\"max_expansions\":50,\"minimum_should_match\":\"50%\",\"operator\":\"or\",\"prefix_length\":2,\"query\":\"this is a test\",\"slop\":7,\"tie_breaker\":4.35,\"type\":\"cross_fields\",\"zero_terms_query\":\"none\"}}}", bodyJSON)
+	assert.Equal(t, "{\"query\":{\"multi_match\":{\"analyzer\":\"standart\",\"auto_generate_synonyms_phrase_query\":true,\"boost\":2.14,\"fuzziness\":\"AUTO\",\"fuzzy_rewrite\":\"constant_score\",\"fuzzy_transpositions\":true,\"lenient\":true,\"max_expansions\":50,\"minimum_should_match\":\"50%\",\"operator\":\"or\",\"prefix_length\":2,\"query\":\"this is a test\",\"slop\":7,\"tie_breaker\":4.35,\"type\":\"cross_fields\",\"zero_terms_query\":\"none\"}}}", bodyJSON)
 }

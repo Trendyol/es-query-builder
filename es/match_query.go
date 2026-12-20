@@ -75,27 +75,6 @@ func (m matchType) Boost(boost float64) matchType {
 	return m.putInTheField("boost", boost)
 }
 
-// CutoffFrequency sets the "cutoff_frequency" field in the match query.
-//
-// This method configures the match query to use a specified cutoff frequency, which is useful
-// for controlling how often terms should appear in the document for it to be considered a match.
-// A lower cutoff frequency increases precision, while a higher one allows more terms to be matched.
-//
-// Example usage:
-//
-//	m := es.Match("title", "es-query-builder").CutoffFrequency(0.001)
-//	// m now has a "cutoff_frequency" field set to 0.001 in the match query object.
-//
-// Parameters:
-//   - cutoffFrequency: A float64 value representing the cutoff frequency threshold to be used in the match query.
-//
-// Returns:
-//
-//	The updated es.matchType object with the "cutoff_frequency" field set to the specified value.
-func (m matchType) CutoffFrequency(cutoffFrequency float64) matchType {
-	return m.putInTheField("cutoff_frequency", cutoffFrequency)
-}
-
 // Fuzziness sets the "fuzziness" field in the match query.
 //
 // This method configures the match query to use a specified fuzziness level, which determines
