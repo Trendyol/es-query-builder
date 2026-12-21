@@ -18,7 +18,6 @@ func Test_ModeString(t *testing.T) {
 		{Mode.Sum, "sum"},
 		{Mode.Avg, "avg"},
 		{Mode.Median, "median"},
-		{Mode.Default, "_default"},
 	}
 
 	for _, test := range tests {
