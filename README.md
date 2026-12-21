@@ -170,14 +170,14 @@ You can check and run [benchmarks](./benchmarks) on your machine.
 
 ### ARM64
 
-- **Device**: MacBook Pro 16" 2021
-- **OS**: macOS Tahoe 26.6.1 
-- **CPU**: Apple Silicon M1 Pro 10 Core
+- **Device**: MacBook Pro (Mac17,8)
+- **OS**: macOS 26.7.3
+- **CPU**: Apple M5 Pro 18 Core
 - **Arch**: ARM64
-- **Memory**: 32GB LPDDR5
-- **Go Version**: go1.26.5
-- **es-query-builder Version**: v1.3.0 Alonso
-- **Benchmark Date**: 15/08/2026
+- **Memory**: 48GB LPDDR5
+- **Go Version**: go1.27.3
+- **es-query-builder Version**: v1.3.2
+- **Benchmark Date**: 21/12/2026
 
 ![arm64 combined](./benchmarks/results/combined.png)
 
@@ -186,174 +186,141 @@ You can check and run [benchmarks](./benchmarks) on your machine.
 
 ![arm64 simple](./benchmarks/results/simple.png)
 
-- **es-query-builder** is **20.5%** less efficient than **vanilla Go**.
-- **[aquasecurity/esquery](https://github.com/aquasecurity/esquery)** is **80.8%** less efficient than **es-query-builder**.
-- **[defensestation/osquery](https://github.com/defensestation/osquery)** is **82.6%** less efficient than **es-query-builder**.
+- **es-query-builder** is **34.0%** less efficient than **vanilla Go**.
+- **[aquasecurity/esquery](https://github.com/aquasecurity/esquery)** is **78.8%** less efficient than **es-query-builder**.
+- **[defensestation/osquery](https://github.com/defensestation/osquery)** is **85.5%** less efficient than **es-query-builder**.
 
-Benchmark test file at [simple query benchmark](./benchmarks/tests/simple_benchmark_test.go)
+Benchmark test file at [simple query benchmark](../../../benchmarks/simple_benchmark_test.go)
 
 ---
 
 ![arm64 intermediate](./benchmarks/results/intermediate.png)
 
-- **es-query-builder** is **19%** less efficient than **vanilla Go**.
-- **[aquasecurity/esquery](https://github.com/aquasecurity/esquery)** is **73.1%** less efficient than **es-query-builder**.
-- **[defensestation/osquery](https://github.com/defensestation/osquery)** is **75.6%** less efficient than **es-query-builder**.
+- **es-query-builder** is **18.2%** less efficient than **vanilla Go**.
+- **[aquasecurity/esquery](https://github.com/aquasecurity/esquery)** is **73.2%** less efficient than **es-query-builder**.
+- **[defensestation/osquery](https://github.com/defensestation/osquery)** is **78.6%** less efficient than **es-query-builder**.
 
-Benchmark test file at [intermediate query benchmark](./benchmarks/tests/intermediate_benchmark_test.go)
+Benchmark test file at [intermediate query benchmark](../../../benchmarks/intermediate_benchmark_test.go)
 
 ---
 
 ![arm64 complex](./benchmarks/results/complex.png)
 
-- **es-query-builder** is **30%** less efficient than **vanilla Go**.
-- **[aquasecurity/esquery](https://github.com/aquasecurity/esquery)** is **69.6%** less efficient than **es-query-builder**.
-- **[defensestation/osquery](https://github.com/defensestation/osquery)** is **72.7%** less efficient than **es-query-builder**.
+- **es-query-builder** is **25.6%** less efficient than **vanilla Go**.
+- **[aquasecurity/esquery](https://github.com/aquasecurity/esquery)** is **69.8%** less efficient than **es-query-builder**.
+- **[defensestation/osquery](https://github.com/defensestation/osquery)** is **75.8%** less efficient than **es-query-builder**.
 
-Benchmark test file at [complex query benchmark](./benchmarks/tests/complex_benchmark_test.go)
+Benchmark test file at [complex query benchmark](../../../benchmarks/complex_benchmark_test.go)
 
 ---
 
 ![arm64 mixed](./benchmarks/results/mixed.png)
 
-- **es-query-builder** is **11.7%** less efficient than **vanilla Go**.
-- **[aquasecurity/esquery](https://github.com/aquasecurity/esquery)** is **57.7%** less efficient than **es-query-builder**.
-- **[defensestation/osquery](https://github.com/defensestation/osquery)** is **60.6%** less efficient than **es-query-builder**.
+- **es-query-builder** is **9.3%** less efficient than **vanilla Go**.
+- **[aquasecurity/esquery](https://github.com/aquasecurity/esquery)** is **56.5%** less efficient than **es-query-builder**.
+- **[defensestation/osquery](https://github.com/defensestation/osquery)** is **62.4%** less efficient than **es-query-builder**.
 
-Benchmark test file at [mixed query benchmark](./benchmarks/tests/mixed_benchmark_test.go)
+Benchmark test file at [mixed query benchmark](../../../benchmarks/mixed_benchmark_test.go)
 
 ---
 
 ![arm64 conditional](./benchmarks/results/conditional.png)
 
-- **es-query-builder** is **23%** less efficient than **vanilla Go**.
-- **[aquasecurity/esquery](https://github.com/aquasecurity/esquery)** is **69.8%** less efficient than **es-query-builder**.
-- **[defensestation/osquery](https://github.com/defensestation/osquery)** is **71.4%** less efficient than **es-query-builder**.
+- **es-query-builder** is **25.6%** less efficient than **vanilla Go**.
+- **[aquasecurity/esquery](https://github.com/aquasecurity/esquery)** is **69.1%** less efficient than **es-query-builder**.
+- **[defensestation/osquery](https://github.com/defensestation/osquery)** is **72.6%** less efficient than **es-query-builder**.
 
-Benchmark test file at [conditional query benchmark](./benchmarks/tests/conditional_benchmark_test.go)
-
----
-
-![arm64 multi filter](https://github.com/user-attachments/assets/5956c4f5-4f85-436f-ae83-ec0dfda9c170)
-
-- **es-query-builder** is **22.8%** less efficient than **vanilla Go**.
-- **[aquasecurity/esquery](https://github.com/aquasecurity/esquery)** is **65%** less efficient than **es-query-builder**.
-- **[defensestation/osquery](https://github.com/defensestation/osquery)** is **66.3%** less efficient than **es-query-builder**.
-
-Benchmark test file at [multi filter query benchmark](./benchmarks/tests/multi_filter_benchmark_test.go)
+Benchmark test file at [conditional query benchmark](../../../benchmarks/conditional_benchmark_test.go)
 
 ---
 
-![arm64 aggs](https://github.com/user-attachments/assets/7c6434ab-fa1e-4fd0-99e1-67429168e8ac)
+![arm64 multi filter](./benchmarks/results/multi_filter.png)
 
-- **es-query-builder** is **22.8%** less efficient than **vanilla Go**.
-- **[aquasecurity/esquery](https://github.com/aquasecurity/esquery)** is **70.7%** less efficient than **es-query-builder**.
-- **[defensestation/osquery](https://github.com/defensestation/osquery)** is **72.1%** less efficient than **es-query-builder**.
+- **es-query-builder** is **24.5%** less efficient than **vanilla Go**.
+- **[aquasecurity/esquery](https://github.com/aquasecurity/esquery)** is **70.0%** less efficient than **es-query-builder**.
+- **[defensestation/osquery](https://github.com/defensestation/osquery)** is **73.6%** less efficient than **es-query-builder**.
 
-Benchmark test file at [aggs query benchmark](./benchmarks/tests/aggs_benchmark_test.go)
+Benchmark test file at [multi filter query benchmark](../../../benchmarks/multi_filter_benchmark_test.go)
 
 ---
 
-### MacBook M1 Pro 10 Core Benchmark Result Table 
-|Benchmark Name     |vanilla go score|vanilla go ns/op|aquasecurity/esquery score|aquasecurity/esquery ns/op|defensestation/osquery score|defensestation/osquery ns/op|es-query-builder score|es-query-builder ns/op|
-|-------------------|----------------|----------------|--------------------------|--------------------------|----------------------------|----------------------------|----------------------|----------------------|
-|simple             |5.601.488       |428             |858.831                   |2.765                     |774.716                     |3.073                       |4.518.098             |519                   |
-|simple             |5.573.905       |430             |855.624                   |2.766                     |763.951                     |3.088                       |4.448.916             |516                   |
-|simple             |5.632.969       |428             |849.672                   |2.770                     |766.855                     |3.082                       |4.578.596             |518                   |
-|simple             |5.570.119       |428             |862.065                   |2.781                     |779.230                     |3.109                       |4.089.325             |522                   |
-|simple             |5.598.224       |430             |849.565                   |2.772                     |775.483                     |3.081                       |4.405.360             |518                   |
-|simple             |5.589.698       |437             |858.900                   |2.772                     |764.484                     |3.093                       |4.456.239             |521                   |
-|simple             |5.628.938       |428             |847.077                   |2.773                     |778.400                     |3.083                       |4.466.342             |516                   |
-|simple             |5.446.045       |429             |855.650                   |2.771                     |776.648                     |3.083                       |4.390.662             |527                   |
-|simple             |5.544.520       |442             |805.502                   |2.798                     |754.942                     |3.100                       |4.407.188             |521                   |
-|simple             |5.509.704       |424             |859.182                   |2.753                     |776.563                     |3.049                       |4.517.034             |515                   |
-|simple avg         |5.569.561       |430             |850.207                   |2.772                     |771.127                     |3.084                       |4.427.776             |519                   |
-|simple median      |5.581.802       |428             |855.637                   |2.772                     |775.100                     |3.083                       |4.452.578             |519                   |
-|simple stddev      |57.036          |5               |16.462                    |12                        |8.071                       |16                          |132.694               |4                     |
-|                   |                |                |                          |                          |                            |                            |                      |                      |
-|complex            |1.000.000       |2.447           |212.674                   |11.228                    |190.801                     |12.486                      |716.896               |3.358                 |
-|complex            |1.000.000       |2.359           |212.752                   |11.232                    |191.622                     |12.481                      |716.733               |3.360                 |
-|complex            |1.000.000       |2.371           |209.548                   |11.346                    |191.323                     |12.560                      |706.281               |3.385                 |
-|complex            |998.797         |2.362           |213.108                   |11.317                    |190.521                     |12.472                      |602.426               |3.362                 |
-|complex            |996.297         |2.364           |213.736                   |11.286                    |190.927                     |12.490                      |710.406               |3.387                 |
-|complex            |1.000.000       |2.388           |212.047                   |11.371                    |190.567                     |12.605                      |700.284               |3.412                 |
-|complex            |1.000.000       |2.370           |214.032                   |11.316                    |191.396                     |12.569                      |710.124               |3.384                 |
-|complex            |996.940         |2.354           |213.615                   |11.294                    |189.646                     |12.617                      |711.087               |3.377                 |
-|complex            |1.000.000       |2.359           |212.094                   |11.293                    |190.834                     |12.688                      |712.810               |3.368                 |
-|complex            |1.000.000       |2.398           |211.363                   |11.349                    |190.761                     |12.584                      |712.016               |3.386                 |
-|complex avg        |999.203         |2.377           |212.497                   |11.303                    |190.840                     |12.555                      |699.906               |3.378                 |
-|complex median     |1.000.000       |2.367           |212.713                   |11.305                    |190.818                     |12.565                      |710.747               |3.381                 |
-|complex stddev     |1.421           |28              |1.332                     |47                        |555                         |72                          |34.589                |17                    |
-|                   |                |                |                          |                          |                            |                            |                      |                      |
-|conditional        |1.632.970       |1.465           |379.843                   |6.343                     |358.028                     |6.661                       |1.257.592             |1.903                 |
-|conditional        |1.631.400       |1.475           |380.097                   |6.343                     |359.352                     |6.680                       |1.256.232             |1.909                 |
-|conditional        |1.608.992       |1.473           |376.111                   |6.342                     |358.176                     |6.661                       |1.242.354             |1.913                 |
-|conditional        |1.638.447       |1.467           |379.758                   |6.344                     |346.220                     |6.666                       |1.236.354             |1.888                 |
-|conditional        |1.629.631       |1.470           |378.986                   |6.332                     |355.371                     |6.667                       |1.256.764             |1.905                 |
-|conditional        |1.630.388       |1.472           |382.974                   |6.317                     |361.366                     |6.639                       |1.246.576             |1.905                 |
-|conditional        |1.629.793       |1.479           |380.817                   |6.367                     |358.315                     |6.691                       |1.250.622             |1.907                 |
-|conditional        |1.617.513       |1.480           |374.154                   |6.350                     |361.255                     |6.669                       |1.252.124             |1.911                 |
-|conditional        |1.595.280       |1.509           |374.784                   |6.572                     |354.670                     |6.731                       |1.232.862             |1.937                 |
-|conditional        |1.644.813       |1.470           |377.019                   |6.415                     |362.553                     |6.773                       |1.288.930             |1.861                 |
-|conditional avg    |1.625.923       |1.476           |378.454                   |6.373                     |357.531                     |6.684                       |1.252.041             |1.904                 |
-|conditional median |1.630.091       |1.473           |379.372                   |6.344                     |358.246                     |6.668                       |1.251.373             |1.906                 |
-|conditional stddev |14.676          |13              |2.831                     |75                        |4.704                       |40                          |15.532                |19                    |
-|                   |                |                |                          |                          |                            |                            |                      |                      |
-|intermediate       |1.781.358       |1.344           |387.668                   |6.164                     |352.111                     |6.787                       |1.446.952             |1.656                 |
-|intermediate       |1.783.054       |1.358           |384.766                   |6.171                     |356.208                     |6.834                       |1.426.935             |1.667                 |
-|intermediate       |1.802.826       |1.336           |389.528                   |6.154                     |340.358                     |6.781                       |1.448.636             |1.651                 |
-|intermediate       |1.766.487       |1.357           |388.480                   |6.175                     |349.483                     |6.809                       |1.437.428             |1.689                 |
-|intermediate       |1.786.352       |1.340           |390.286                   |6.167                     |356.846                     |6.774                       |1.440.844             |1.653                 |
-|intermediate       |1.791.645       |1.338           |386.493                   |6.179                     |353.842                     |6.815                       |1.439.215             |1.655                 |
-|intermediate       |1.768.275       |1.361           |386.540                   |6.202                     |351.259                     |6.837                       |1.433.521             |1.659                 |
-|intermediate       |1.746.514       |1.361           |385.171                   |6.204                     |353.737                     |6.872                       |1.439.204             |1.672                 |
-|intermediate       |1.754.444       |1.350           |385.573                   |6.197                     |346.927                     |6.954                       |1.438.772             |1.667                 |
-|intermediate       |1.749.790       |1.376           |385.297                   |6.233                     |350.439                     |6.914                       |1.412.319             |1.689                 |
-|intermediate avg   |1.773.075       |1.352           |386.980                   |6.185                     |351.121                     |6.838                       |1.436.383             |1.666                 |
-|intermediate median|1.774.817       |1.354           |386.517                   |6.177                     |351.685                     |6.825                       |1.438.988             |1.663                 |
-|intermediate stddev|18.961          |13              |1.931                     |24                        |4.836                       |59                          |10.441                |14                    |
-|                   |                |                |                          |                          |                            |                            |                      |                      |
-|mixed              |1.357.543       |1.763           |502.618                   |4.776                     |471.564                     |5.127                       |1.201.346             |1.997                 |
-|mixed              |1.337.018       |1.798           |504.010                   |4.762                     |463.848                     |5.112                       |1.193.284             |2.035                 |
-|mixed              |1.350.583       |1.779           |501.216                   |4.766                     |468.782                     |5.101                       |1.185.589             |2.010                 |
-|mixed              |1.364.649       |1.760           |502.582                   |4.762                     |471.144                     |5.117                       |1.193.355             |2.004                 |
-|mixed              |1.241.558       |1.756           |503.500                   |4.752                     |478.230                     |5.094                       |1.192.701             |2.002                 |
-|mixed              |1.360.828       |1.772           |501.600                   |4.774                     |469.124                     |5.122                       |1.195.104             |2.002                 |
-|mixed              |1.349.850       |1.783           |501.036                   |4.770                     |471.522                     |5.100                       |1.187.887             |2.025                 |
-|mixed              |1.372.297       |1.760           |512.925                   |4.749                     |472.622                     |5.094                       |1.193.472             |1.995                 |
-|mixed              |1.353.234       |1.768           |499.968                   |4.772                     |458.510                     |5.139                       |1.158.046             |2.008                 |
-|mixed              |1.375.261       |1.746           |500.272                   |4.703                     |459.595                     |5.042                       |1.191.330             |1.989                 |
-|mixed avg          |1.346.282       |1.769           |502.973                   |4.759                     |468.494                     |5.105                       |1.189.211             |2.007                 |
-|mixed median       |1.355.389       |1.766           |502.091                   |4.764                     |470.134                     |5.107                       |1.192.993             |2.003                 |
-|mixed stddev       |38.478          |15              |3.738                     |21                        |6.132                       |27                          |11.722                |14                    |
-|                   |                |                |                          |                          |                            |                            |                      |                      |
-|multifilter        |1.666.894       |1.441           |380.499                   |6.321                     |360.769                     |6.663                       |1.290.612             |1.868                 |
-|multifilter        |1.680.933       |1.420           |378.542                   |6.357                     |356.086                     |6.646                       |1.297.905             |1.850                 |
-|multifilter        |1.666.359       |1.443           |373.927                   |6.329                     |358.418                     |6.697                       |1.278.561             |1.856                 |
-|multifilter        |1.673.036       |1.434           |377.012                   |6.359                     |358.113                     |6.677                       |1.292.317             |1.854                 |
-|multifilter        |1.680.190       |1.431           |376.668                   |6.351                     |362.014                     |6.673                       |1.285.486             |1.852                 |
-|multifilter        |1.649.924       |1.486           |376.250                   |6.343                     |360.903                     |6.673                       |1.292.306             |1.867                 |
-|multifilter        |1.671.050       |1.430           |376.536                   |6.321                     |358.356                     |6.668                       |1.292.410             |1.864                 |
-|multifilter        |1.672.260       |1.430           |377.690                   |6.316                     |357.235                     |6.672                       |1.290.283             |1.863                 |
-|multifilter        |1.678.980       |1.430           |380.540                   |6.355                     |359.808                     |6.648                       |1.295.148             |1.843                 |
-|multifilter        |1.698.748       |1.410           |380.595                   |6.267                     |372.386                     |6.578                       |1.299.566             |1.838                 |
-|multifilter avg    |1.673.837       |1.436           |377.826                   |6.332                     |360.409                     |6.660                       |1.291.459             |1.856                 |
-|multifilter median |1.672.648       |1.431           |377.351                   |6.336                     |359.113                     |6.670                       |1.292.312             |1.855                 |
-|multifilter stddev |12.581          |20              |2.213                     |28                        |4.582                       |32                          |6.031                 |10                    |
-|                   |                |                |                          |                          |                            |                            |                      |                      |
-|aggs               |1.000.000       |2.378           |274.063                   |8.780                     |262.951                     |9.110                       |668.685               |2.991                 |
-|aggs               |998.212         |2.386           |272.784                   |8.826                     |261.975                     |9.145                       |804.202               |2.996                 |
-|aggs               |984.826         |2.421           |272.764                   |8.866                     |260.125                     |9.228                       |787.856               |3.044                 |
-|aggs               |987.550         |2.426           |271.005                   |8.858                     |260.593                     |9.237                       |751.936               |3.069                 |
-|aggs               |997.716         |2.401           |272.236                   |8.842                     |260.133                     |9.200                       |796.714               |3.027                 |
-|aggs               |1.000.000       |2.425           |272.035                   |8.876                     |247.887                     |9.209                       |788.214               |3.020                 |
-|aggs               |1.000.000       |2.398           |271.501                   |8.860                     |259.821                     |9.162                       |793.214               |3.017                 |
-|aggs               |1.000.000       |2.410           |268.878                   |8.839                     |259.484                     |9.142                       |706.188               |3.043                 |
-|aggs               |1.000.000       |2.490           |243.608                   |8.806                     |261.716                     |9.123                       |803.244               |2.994                 |
-|aggs               |992.995         |2.409           |274.026                   |8.843                     |260.774                     |9.193                       |793.027               |3.029                 |
-|aggs avg           |996.130         |2.414           |269.290                   |8.840                     |259.546                     |9.175                       |769.328               |3.023                 |
-|aggs median        |999.106         |2.410           |272.136                   |8.843                     |260.363                     |9.178                       |790.621               |3.024                 |
-|aggs stddev        |5.705           |31              |9.149                     |29                        |4.236                       |45                          |46.388                |25                    |
+![arm64 aggs](./benchmarks/results/aggs.png)
+
+- **es-query-builder** is **21.2%** less efficient than **vanilla Go**.
+- **[aquasecurity/esquery](https://github.com/aquasecurity/esquery)** is **63.6%** less efficient than **es-query-builder**.
+- **[defensestation/osquery](https://github.com/defensestation/osquery)** is **66.6%** less efficient than **es-query-builder**.
+
+Benchmark test file at [aggs query benchmark](../../../benchmarks/aggs_benchmark_test.go)
+
+---
+
+### MacBook M5 Pro 80 Core Benchmark Result Table 
+| Benchmark Name | vanilla go score | vanilla go ns/op | aquasecurity/esquery score | aquasecurity/esquery ns/op | defensestation/osquery score | defensestation/osquery ns/op | es-query-builder score | es-query-builder ns/op |
+|---|---|---|---|---|---|---|---|---|
+| simple | 10.797.399 | 333 | 1.523.566 | 2.439 | 1.000.000 | 3.051 | 7.135.074 | 504 |
+| simple | 10.716.790 | 337 | 1.495.624 | 2.414 | 1.000.000 | 3.100 | 7.117.070 | 506 |
+| simple | 10.921.587 | 333 | 1.526.091 | 2.356 | 1.000.000 | 3.000 | 7.150.402 | 501 |
+| simple | 10.950.181 | 330 | 1.519.267 | 2.386 | 1.000.000 | 3.010 | 7.197.618 | 500 |
+| simple | 10.755.273 | 330 | 1.522.995 | 2.355 | 1.203.090 | 3.013 | 7.160.078 | 500 |
+| simple avg | 10.828.246 | 333 | 1.517.509 | 2.390 | 1.040.618 | 3.035 | 7.152.048 | 502 |
+| simple median | 10.797.399 | 333 | 1.522.995 | 2.386 | 1.000.000 | 3.013 | 7.150.402 | 501 |
+| simple stddev | 102.810 | 3 | 12.475 | 37 | 90.825 | 41 | 30.230 | 3 |
+|  |  |  |  |  |  |  |  |  |
+| intermediate | 3.171.477 | 1.160 | 675.003 | 5.228 | 547.543 | 6.603 | 2.552.330 | 1.402 |
+| intermediate | 3.084.550 | 1.142 | 689.076 | 5.231 | 546.114 | 6.591 | 2.551.910 | 1.427 |
+| intermediate | 3.087.379 | 1.163 | 675.712 | 5.244 | 543.390 | 6.659 | 2.553.160 | 1.415 |
+| intermediate | 3.089.100 | 1.169 | 684.896 | 5.219 | 547.390 | 6.667 | 2.525.618 | 1.428 |
+| intermediate | 3.148.024 | 1.152 | 685.522 | 5.223 | 542.595 | 6.632 | 2.561.959 | 1.407 |
+| intermediate avg | 3.116.106 | 1.157 | 682.042 | 5.229 | 545.406 | 6.630 | 2.548.995 | 1.416 |
+| intermediate median | 3.089.100 | 1.160 | 684.896 | 5.228 | 546.114 | 6.632 | 2.552.330 | 1.415 |
+| intermediate stddev | 40.728 | 10 | 6.312 | 10 | 2.290 | 33 | 13.707 | 12 |
+|  |  |  |  |  |  |  |  |  |
+| complex | 1.666.978 | 2.134 | 379.443 | 9.473 | 304.456 | 11.822 | 1.253.470 | 2.876 |
+| complex | 1.692.771 | 2.154 | 375.724 | 9.531 | 302.239 | 11.900 | 1.247.134 | 2.892 |
+| complex | 1.691.023 | 2.150 | 376.952 | 9.540 | 302.265 | 11.842 | 1.255.934 | 2.874 |
+| complex | 1.681.314 | 2.136 | 377.679 | 9.526 | 303.163 | 11.779 | 1.248.858 | 2.888 |
+| complex | 1.667.461 | 2.154 | 376.192 | 9.516 | 303.136 | 11.834 | 1.246.047 | 2.916 |
+| complex avg | 1.679.909 | 2.146 | 377.198 | 9.517 | 303.052 | 11.835 | 1.250.289 | 2.889 |
+| complex median | 1.681.314 | 2.150 | 376.952 | 9.526 | 303.136 | 11.834 | 1.248.858 | 2.888 |
+| complex stddev | 12.380 | 10 | 1.459 | 26 | 904 | 44 | 4.242 | 17 |
+|  |  |  |  |  |  |  |  |  |
+| mixed | 2.303.097 | 1.572 | 902.263 | 3.941 | 779.281 | 4.588 | 2.071.009 | 1.732 |
+| mixed | 2.314.381 | 1.564 | 906.126 | 3.935 | 783.902 | 4.585 | 2.083.922 | 1.735 |
+| mixed | 2.288.332 | 1.574 | 915.738 | 3.934 | 790.248 | 4.606 | 2.088.720 | 1.715 |
+| mixed | 2.278.515 | 1.567 | 890.954 | 3.946 | 780.991 | 4.596 | 2.078.259 | 1.722 |
+| mixed | 2.287.052 | 1.567 | 910.114 | 3.943 | 780.727 | 4.615 | 2.079.685 | 1.733 |
+| mixed avg | 2.294.275 | 1.569 | 905.039 | 3.940 | 783.030 | 4.598 | 2.080.319 | 1.727 |
+| mixed median | 2.288.332 | 1.567 | 906.126 | 3.941 | 780.991 | 4.596 | 2.079.685 | 1.732 |
+| mixed stddev | 14.300 | 4 | 9.321 | 5 | 4.370 | 13 | 6.612 | 9 |
+|  |  |  |  |  |  |  |  |  |
+| conditional | 2.926.314 | 1.236 | 677.654 | 5.308 | 602.332 | 6.014 | 2.165.392 | 1.642 |
+| conditional | 2.910.524 | 1.240 | 669.058 | 5.325 | 603.128 | 6.013 | 2.175.422 | 1.643 |
+| conditional | 2.907.968 | 1.258 | 668.700 | 5.341 | 592.734 | 6.082 | 2.192.608 | 1.646 |
+| conditional | 2.978.032 | 1.233 | 674.986 | 5.334 | 594.914 | 6.106 | 2.179.945 | 1.645 |
+| conditional | 2.915.184 | 1.239 | 671.073 | 5.343 | 595.081 | 6.039 | 2.174.817 | 1.656 |
+| conditional avg | 2.927.604 | 1.241 | 672.294 | 5.330 | 597.638 | 6.051 | 2.177.637 | 1.646 |
+| conditional median | 2.915.184 | 1.239 | 671.073 | 5.334 | 595.081 | 6.039 | 2.175.422 | 1.645 |
+| conditional stddev | 29.053 | 10 | 3.901 | 14 | 4.748 | 42 | 9.903 | 6 |
+|  |  |  |  |  |  |  |  |  |
+| aggs | 1.662.123 | 2.169 | 477.382 | 7.479 | 435.259 | 8.256 | 1.308.067 | 2.758 |
+| aggs | 1.679.020 | 2.143 | 471.794 | 7.490 | 438.132 | 8.195 | 1.319.271 | 2.728 |
+| aggs | 1.684.986 | 2.134 | 482.380 | 7.382 | 445.120 | 8.094 | 1.333.562 | 2.708 |
+| aggs | 1.674.307 | 2.129 | 486.490 | 7.402 | 440.714 | 8.140 | 1.315.905 | 2.724 |
+| aggs | 1.686.066 | 2.123 | 486.080 | 7.574 | 445.225 | 8.097 | 1.329.319 | 2.711 |
+| aggs avg | 1.677.300 | 2.140 | 480.825 | 7.465 | 440.890 | 8.156 | 1.321.225 | 2.726 |
+| aggs median | 1.679.020 | 2.134 | 482.380 | 7.479 | 440.714 | 8.140 | 1.319.271 | 2.724 |
+| aggs stddev | 9.723 | 18 | 6.236 | 77 | 4.360 | 69 | 10.283 | 20 |
+|  |  |  |  |  |  |  |  |  |
+| multifilter | 2.974.268 | 1.225 | 676.704 | 5.293 | 603.034 | 5.968 | 2.240.673 | 1.609 |
+| multifilter | 2.977.534 | 1.229 | 668.674 | 5.349 | 569.224 | 6.003 | 2.228.964 | 1.618 |
+| multifilter | 2.977.958 | 1.229 | 666.994 | 5.395 | 590.094 | 6.109 | 2.229.231 | 1.617 |
+| multifilter | 2.938.321 | 1.229 | 675.789 | 5.352 | 594.789 | 6.033 | 2.230.029 | 1.622 |
+| multifilter | 2.938.106 | 1.222 | 667.052 | 5.413 | 588.006 | 6.152 | 2.244.162 | 1.612 |
+| multifilter avg | 2.961.237 | 1.227 | 671.043 | 5.360 | 589.029 | 6.053 | 2.234.612 | 1.616 |
+| multifilter median | 2.974.268 | 1.229 | 668.674 | 5.352 | 590.094 | 6.033 | 2.230.029 | 1.617 |
+| multifilter stddev | 21.066 | 3 | 4.809 | 47 | 12.487 | 76 | 7.242 | 5 |
+|  |  |  |  |  |  |  |  |  |
+
 </details>
 
 
