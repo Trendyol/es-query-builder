@@ -11,7 +11,7 @@ import (
 
 func OmitError[T any](value T, err error) T {
 	if err != nil {
-		fmt.Printf("error omitted for value: %v. error: %s", value, err.Error())
+		panic(fmt.Sprintf("error omitted for value: %v. error: %s", value, err.Error()))
 	}
 	return value
 }
@@ -33,5 +33,18 @@ func MapValues[K comparable, V any](dict map[K]V) []V {
 }
 
 func WaitExists[ID comparable, T any](ctx context.Context, repository repository.BaseGenericRepository[ID, T], id ID) {
-	await.New().Await(func() bool { return OmitError(repository.Exists(ctx, id)) })
+	var lastErr error
+	if err := await.New().Await(func() bool {
+		exists, existsErr := repository.Exists(ctx, id)
+		if existsErr != nil {
+			lastErr = existsErr
+			return false
+		}
+		return exists
+	}); err != nil {
+		if lastErr != nil {
+			panic(fmt.Sprintf("WaitExists failed for id %v: %v", id, lastErr))
+		}
+		panic(fmt.Sprintf("WaitExists timed out for id %v: %v", id, err))
+	}
 }
