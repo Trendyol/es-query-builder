@@ -24,12 +24,8 @@ type float interface {
 	~float32 | ~float64
 }
 
-type complexNumber interface {
-	~complex64 | ~complex128
-}
-
 type number interface {
-	integer | float | complexNumber
+	integer | float
 }
 
 type primitive interface {
