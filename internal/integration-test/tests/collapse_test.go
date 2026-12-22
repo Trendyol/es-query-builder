@@ -18,7 +18,7 @@ func (s *testSuite) Test_it_should_collapse_hits_by_field() {
 		{ID: "collapse-4", Foo: "group-b"},
 		{ID: "collapse-5", Foo: "group-b"},
 	}
-	s.FooElasticsearchRepository.BulkInsert(s.TestContext, docs...)
+	assert.Nil(s.T(), s.FooElasticsearchRepository.BulkInsert(s.TestContext, docs...))
 	for _, doc := range docs {
 		tests.WaitExists(s.TestContext, s.FooElasticsearchRepository, doc.ID)
 	}
@@ -32,7 +32,9 @@ func (s *testSuite) Test_it_should_collapse_hits_by_field() {
 	for _, doc := range docs {
 		ids = append(ids, doc.ID)
 	}
-	defer s.FooElasticsearchRepository.BulkDelete(s.TestContext, ids...)
+	defer func() {
+		assert.Nil(s.T(), s.FooElasticsearchRepository.BulkDelete(s.TestContext, ids...))
+	}()
 
 	// When
 	responseWithoutCollapse, err := s.FooElasticsearchRepository.Search(s.TestContext, queryWithoutCollapse)
@@ -66,7 +68,7 @@ func (s *testSuite) Test_it_should_collapse_hits_with_inner_hits() {
 		{ID: "collapse-ih-3", Foo: "group-x"},
 		{ID: "collapse-ih-4", Foo: "group-y"},
 	}
-	s.FooElasticsearchRepository.BulkInsert(s.TestContext, docs...)
+	assert.Nil(s.T(), s.FooElasticsearchRepository.BulkInsert(s.TestContext, docs...))
 	for _, doc := range docs {
 		tests.WaitExists(s.TestContext, s.FooElasticsearchRepository, doc.ID)
 	}
@@ -75,7 +77,9 @@ func (s *testSuite) Test_it_should_collapse_hits_with_inner_hits() {
 	for _, doc := range docs {
 		ids = append(ids, doc.ID)
 	}
-	defer s.FooElasticsearchRepository.BulkDelete(s.TestContext, ids...)
+	defer func() {
+		assert.Nil(s.T(), s.FooElasticsearchRepository.BulkDelete(s.TestContext, ids...))
+	}()
 
 	query := es.NewQuery(es.Terms("foo", "group-x", "group-y")).
 		Size(10).
