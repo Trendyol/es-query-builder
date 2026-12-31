@@ -110,7 +110,9 @@ func (s *testSuite) SetupSuite() {
 	if err != nil {
 		s.T().FailNow()
 	}
-	s.PokedexElasticsearchRepository.BulkInsert(s.TestContext, pokemonData...)
+	if err := s.PokedexElasticsearchRepository.BulkInsert(s.TestContext, pokemonData...); err != nil {
+		s.T().Fatal(err)
+	}
 }
 
 func (s *testSuite) TearDownSuite() {

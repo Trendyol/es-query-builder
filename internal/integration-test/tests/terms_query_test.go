@@ -23,7 +23,7 @@ func (s *testSuite) Test_it_should_return_documents_that_filtered_by_terms_query
 		Foo: "earth",
 	}
 
-	s.FooElasticsearchRepository.BulkInsert(s.TestContext, doc1, doc2, doc3)
+	assert.Nil(s.T(), s.FooElasticsearchRepository.BulkInsert(s.TestContext, doc1, doc2, doc3))
 	tests.WaitExists(s.TestContext, s.FooElasticsearchRepository, doc1.ID)
 	tests.WaitExists(s.TestContext, s.FooElasticsearchRepository, doc2.ID)
 	tests.WaitExists(s.TestContext, s.FooElasticsearchRepository, doc3.ID)
@@ -40,5 +40,5 @@ func (s *testSuite) Test_it_should_return_documents_that_filtered_by_terms_query
 	assert.Contains(s.T(), values, doc2)
 	assert.Contains(s.T(), values, doc3)
 
-	s.FooElasticsearchRepository.BulkDelete(s.TestContext, doc1.ID, doc2.ID, doc3.ID)
+	assert.Nil(s.T(), s.FooElasticsearchRepository.BulkDelete(s.TestContext, doc1.ID, doc2.ID, doc3.ID))
 }

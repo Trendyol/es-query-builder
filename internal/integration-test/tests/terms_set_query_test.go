@@ -24,7 +24,7 @@ func (s *testSuite) Test_it_should_return_documents_that_filtered_by_terms_set_q
 		Foo: "water",
 	}
 
-	s.FooElasticsearchRepository.BulkInsert(s.TestContext, foo1, foo2, foo3)
+	assert.Nil(s.T(), s.FooElasticsearchRepository.BulkInsert(s.TestContext, foo1, foo2, foo3))
 	tests.WaitExists(s.TestContext, s.FooElasticsearchRepository, foo1.ID)
 	tests.WaitExists(s.TestContext, s.FooElasticsearchRepository, foo2.ID)
 	tests.WaitExists(s.TestContext, s.FooElasticsearchRepository, foo3.ID)
@@ -50,5 +50,5 @@ func (s *testSuite) Test_it_should_return_documents_that_filtered_by_terms_set_q
 	assert.True(s.T(), hasElectric)
 	assert.True(s.T(), hasFire)
 
-	s.FooElasticsearchRepository.BulkDelete(s.TestContext, foo1.ID, foo2.ID, foo3.ID)
+	assert.Nil(s.T(), s.FooElasticsearchRepository.BulkDelete(s.TestContext, foo1.ID, foo2.ID, foo3.ID))
 }

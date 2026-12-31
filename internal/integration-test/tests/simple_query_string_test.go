@@ -22,7 +22,7 @@ func (s *testSuite) Test_it_should_return_documents_that_filtered_by_simple_quer
 		ID:  "30",
 		Foo: "george orwell",
 	}
-	s.FooElasticsearchRepository.BulkInsert(s.TestContext, foo, bar, george)
+	assert.Nil(s.T(), s.FooElasticsearchRepository.BulkInsert(s.TestContext, foo, bar, george))
 	tests.WaitExists(s.TestContext, s.FooElasticsearchRepository, foo.ID)
 	tests.WaitExists(s.TestContext, s.FooElasticsearchRepository, bar.ID)
 	tests.WaitExists(s.TestContext, s.FooElasticsearchRepository, george.ID)
@@ -38,5 +38,5 @@ func (s *testSuite) Test_it_should_return_documents_that_filtered_by_simple_quer
 	assert.Equal(s.T(), result["20"].Foo, "bar")
 	assert.Equal(s.T(), result["30"].Foo, "george orwell")
 
-	s.FooElasticsearchRepository.BulkDelete(s.TestContext, foo.ID, bar.ID, george.ID)
+	assert.Nil(s.T(), s.FooElasticsearchRepository.BulkDelete(s.TestContext, foo.ID, bar.ID, george.ID))
 }

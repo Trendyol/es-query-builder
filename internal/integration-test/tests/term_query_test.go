@@ -19,7 +19,7 @@ func (s *testSuite) Test_it_should_return_documents_that_filtered_by_term_query(
 		Foo: "bar",
 	}
 
-	s.FooElasticsearchRepository.BulkInsert(s.TestContext, foo, bar)
+	assert.Nil(s.T(), s.FooElasticsearchRepository.BulkInsert(s.TestContext, foo, bar))
 	tests.WaitExists(s.TestContext, s.FooElasticsearchRepository, foo.ID)
 	tests.WaitExists(s.TestContext, s.FooElasticsearchRepository, bar.ID)
 
@@ -33,5 +33,5 @@ func (s *testSuite) Test_it_should_return_documents_that_filtered_by_term_query(
 	assert.Equal(s.T(), 1, len(result))
 	assert.Equal(s.T(), "foo", result["10"].Foo)
 
-	s.FooElasticsearchRepository.BulkDelete(s.TestContext, foo.ID, bar.ID)
+	assert.Nil(s.T(), s.FooElasticsearchRepository.BulkDelete(s.TestContext, foo.ID, bar.ID))
 }

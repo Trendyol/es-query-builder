@@ -14,7 +14,7 @@ func (s *testSuite) Test_it_should_return_documents_that_filtered_by_wildcard_qu
 	bar := model.FooDocument{ID: "20", Foo: "bar"}
 	baz := model.FooDocument{ID: "30", Foo: "foobaz"}
 
-	s.FooElasticsearchRepository.BulkInsert(s.TestContext, foo, bar, baz)
+	assert.Nil(s.T(), s.FooElasticsearchRepository.BulkInsert(s.TestContext, foo, bar, baz))
 	tests.WaitExists(s.TestContext, s.FooElasticsearchRepository, foo.ID)
 	tests.WaitExists(s.TestContext, s.FooElasticsearchRepository, bar.ID)
 	tests.WaitExists(s.TestContext, s.FooElasticsearchRepository, baz.ID)
@@ -30,5 +30,5 @@ func (s *testSuite) Test_it_should_return_documents_that_filtered_by_wildcard_qu
 	assert.Equal(s.T(), "foobar", result["10"].Foo)
 	assert.Equal(s.T(), "foobaz", result["30"].Foo)
 
-	s.FooElasticsearchRepository.BulkDelete(s.TestContext, foo.ID, bar.ID, baz.ID)
+	assert.Nil(s.T(), s.FooElasticsearchRepository.BulkDelete(s.TestContext, foo.ID, bar.ID, baz.ID))
 }
