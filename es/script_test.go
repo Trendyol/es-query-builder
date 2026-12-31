@@ -85,7 +85,7 @@ func Test_Script_Option_should_append_options_field_inside_script_when_options_a
 func Test_Script_should_have_Parameter_method(t *testing.T) {
 	t.Parallel()
 	// Given
-	script := es.ScriptSource("Math.min(tree[1])", ScriptLanguage.Java)
+	script := es.ScriptSource("Math.min(tree[1])", ScriptLanguage.Painless)
 
 	// When Then
 	assert.NotNil(t, script.Parameter)
@@ -94,19 +94,19 @@ func Test_Script_should_have_Parameter_method(t *testing.T) {
 func Test_Script_Parameter_should_create_json_with_params_field_inside_script(t *testing.T) {
 	t.Parallel()
 	// Given
-	script := es.ScriptSource("Math.min(tree[1])", ScriptLanguage.Java).
+	script := es.ScriptSource("Math.min(tree[1])", ScriptLanguage.Painless).
 		Parameter("p1", 100)
 
 	// When Then
 	assert.NotNil(t, script)
 	scriptJSON := assert.MarshalWithoutError(t, script)
-	assert.Equal(t, "{\"lang\":\"java\",\"params\":{\"p1\":100},\"source\":\"Math.min(tree[1])\"}", scriptJSON)
+	assert.Equal(t, "{\"lang\":\"painless\",\"params\":{\"p1\":100},\"source\":\"Math.min(tree[1])\"}", scriptJSON)
 }
 
 func Test_Script_Parameter_should_append_params_field_inside_script_when_params_already_exists(t *testing.T) {
 	t.Parallel()
 	// Given
-	script := es.ScriptSource("Math.min(tree[1])", ScriptLanguage.Java).
+	script := es.ScriptSource("Math.min(tree[1])", ScriptLanguage.Painless).
 		Parameter("p1", 100).
 		Parameter("p2", "hello").
 		Parameter("p3", 5.26).
@@ -116,5 +116,5 @@ func Test_Script_Parameter_should_append_params_field_inside_script_when_params_
 	assert.NotNil(t, script)
 	scriptJSON := assert.MarshalWithoutError(t, script)
 	// nolint:golint,lll
-	assert.Equal(t, "{\"lang\":\"java\",\"params\":{\"p1\":100,\"p2\":\"hello\",\"p3\":5.26,\"p4\":[22,33,44]},\"source\":\"Math.min(tree[1])\"}", scriptJSON)
+	assert.Equal(t, "{\"lang\":\"painless\",\"params\":{\"p1\":100,\"p2\":\"hello\",\"p3\":5.26,\"p4\":[22,33,44]},\"source\":\"Math.min(tree[1])\"}", scriptJSON)
 }

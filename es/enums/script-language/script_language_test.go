@@ -16,7 +16,6 @@ func Test_ScriptLanguageString(t *testing.T) {
 		{ScriptLanguage.Painless, "painless"},
 		{ScriptLanguage.Expression, "expression"},
 		{ScriptLanguage.Mustache, "mustache"},
-		{ScriptLanguage.Java, "java"},
 	}
 
 	for _, test := range tests {

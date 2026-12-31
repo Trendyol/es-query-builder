@@ -16,7 +16,6 @@ package scriptlanguage
 //   - Painless: The default and most efficient scripting language in Elasticsearch.
 //   - Expression: A lightweight, fast scripting language for numeric calculations.
 //   - Mustache: A template-based scripting language used for rendering responses.
-//   - Java: A scripting option that allows Java code execution within queries.
 type ScriptLanguage string
 
 const (
@@ -28,9 +27,6 @@ const (
 
 	// Mustache is a templating language used for response rendering in Elasticsearch.
 	Mustache ScriptLanguage = "mustache"
-
-	// Java allows executing Java-based scripts in Elasticsearch.
-	Java ScriptLanguage = "java"
 )
 
 // String returns the string representation of the ScriptLanguage.
