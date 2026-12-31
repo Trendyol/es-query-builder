@@ -13,7 +13,7 @@ package executionhint
 //
 // Parameters:
 //   - ExecutionHint: A type representing the execution method for terms aggregation.
-//     It can be either Map, GlobalOrdinals, or FieldData.
+//     It can be either Map or GlobalOrdinals.
 //
 // Returns:
 //
@@ -30,11 +30,6 @@ const (
 	// This method is more efficient for large datasets and high-cardinality fields.
 	// It relies on a global ordinality to speed up computation and reduce memory usage.
 	GlobalOrdinals ExecutionHint = "global_ordinals"
-
-	// FieldData indicates that terms should be computed using fielddata.
-	// This method uses fielddata for aggregations on text fields.
-	// It is commonly used for text-based fields but can be memory-intensive.
-	FieldData ExecutionHint = "fielddata"
 )
 
 // String returns the string representation of the ExecutionHint.

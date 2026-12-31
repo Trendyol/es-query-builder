@@ -15,7 +15,6 @@ func Test_ExecutionHintString(t *testing.T) {
 	}{
 		{ExecutionHint.Map, "map"},
 		{ExecutionHint.GlobalOrdinals, "global_ordinals"},
-		{ExecutionHint.FieldData, "fielddata"},
 	}
 
 	for _, test := range tests {
