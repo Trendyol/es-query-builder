@@ -23,10 +23,12 @@ type scriptQueryType Object
 //
 //	An es.scriptQueryType object containing the specified script query.
 func ScriptQuery(script scriptType) scriptQueryType {
+	query := Object{}
+	if script != nil {
+		query["script"] = script
+	}
 	return scriptQueryType{
-		"script": Object{
-			"script": script,
-		},
+		"script": query,
 	}
 }
 
