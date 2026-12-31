@@ -16,7 +16,7 @@ jobs:
         run: echo "Validation successful"
 
   security-gates:
-    uses: Trendyol/security-actions/.github/workflows/security-gates.yml@master
+    uses: Trendyol/security-actions/.github/workflows/security-gates.yml@e12a444536c9247823081dcf7cb4cae8c2a14332
     permissions:
       actions: read
       contents: read
