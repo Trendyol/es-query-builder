@@ -254,7 +254,7 @@ Benchmark test file at [aggs query benchmark](../../../benchmarks/aggs_benchmark
 
 ---
 
-### MacBook M5 Pro 80 Core Benchmark Result Table 
+### MacBook M5 Pro 18 Core Benchmark Result Table 
 | Benchmark Name | vanilla go score | vanilla go ns/op | aquasecurity/esquery score | aquasecurity/esquery ns/op | defensestation/osquery score | defensestation/osquery ns/op | es-query-builder score | es-query-builder ns/op |
 |---|---|---|---|---|---|---|---|---|
 | simple | 10.797.399 | 333 | 1.523.566 | 2.439 | 1.000.000 | 3.051 | 7.135.074 | 504 |
