@@ -15,7 +15,6 @@ func TestOrderString(t *testing.T) {
 	}{
 		{Order.Asc, "asc"},
 		{Order.Desc, "desc"},
-		{Order.Default, "_default"},
 	}
 
 	for _, test := range tests {

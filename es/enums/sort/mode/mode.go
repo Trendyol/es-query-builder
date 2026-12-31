@@ -17,7 +17,6 @@ package mode
 //   - Sum: Sum of all values in the set.
 //   - Avg: Average of all values in the set.
 //   - Median: Median value from the set of values.
-//   - Default: The default aggregation mode, typically used as a fallback.
 type Mode string
 
 const (
@@ -35,9 +34,6 @@ const (
 
 	// Median indicates that the median value from the set should be used.
 	Median Mode = "median"
-
-	// Default indicates the default aggregation mode, used as a fallback or if no specific mode is provided.
-	Default Mode = "_default"
 )
 
 func (mode Mode) String() string {
