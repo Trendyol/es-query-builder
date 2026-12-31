@@ -2,7 +2,7 @@ package es
 
 import (
 	BoostMode "github.com/Trendyol/es-query-builder/es/enums/boost-mode"
-	ScoreMode "github.com/Trendyol/es-query-builder/es/enums/score-mode"
+	ScoreMode "github.com/Trendyol/es-query-builder/es/enums/function-score-mode"
 )
 
 type functionScoreType Object
@@ -79,7 +79,7 @@ func (fs functionScoreType) MaxBoost(maxBoost float64) functionScoreType {
 // ScoreMode sets the "score_mode" parameter in an es.functionScoreType query.
 //
 // This method specifies how the scores computed by the individual scoring functions
-// should be combined. The available modes include multiply, sum, avg, first, max, and min.
+// should be combined. The available modes are multiply, sum, avg, first, max, and min.
 //
 // Example usage:
 //

@@ -4,7 +4,7 @@ import (
 	"testing"
 
 	BoostMode "github.com/Trendyol/es-query-builder/es/enums/boost-mode"
-	ScoreMode "github.com/Trendyol/es-query-builder/es/enums/score-mode"
+	ScoreMode "github.com/Trendyol/es-query-builder/es/enums/function-score-mode"
 	ScriptLanguage "github.com/Trendyol/es-query-builder/es/enums/script-language"
 
 	"github.com/Trendyol/es-query-builder/es"
