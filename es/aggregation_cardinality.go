@@ -116,24 +116,6 @@ func (cardinality cardinalityAggType) Meta(key string, value any) cardinalityAgg
 	return cardinality
 }
 
-// Aggs adds sub-aggregations to the cardinality aggregation. This method allows you to perform further
-// aggregation operations on the result of the cardinality aggregation.
-//
-// Example usage:
-//
-//	agg := es.CardinalityAgg("user_id").Aggs(es.Agg("category_count", es.TermsAgg("category")))
-//	// agg now contains an es.cardinalityAggType object with a sub-aggregation for the "category" field.
-//
-// Parameters:
-//   - aggs: A variadic list of aggsType representing the sub-aggregations to apply.
-//
-// Returns:
-//
-//	An es.cardinalityAggType object with the specified sub-aggregations added.
-func (cardinality cardinalityAggType) Aggs(aggs ...aggsType) cardinalityAggType {
-	return genericPutAggsInRoot(cardinality, aggs)
-}
-
 func (cardinality cardinalityAggType) putInTheField(key string, value any) cardinalityAggType {
 	return genericPutInTheField(cardinality, "cardinality", key, value)
 }

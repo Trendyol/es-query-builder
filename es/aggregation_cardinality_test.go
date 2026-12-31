@@ -118,35 +118,3 @@ func Test_Meta_should_add_meta_field_into_CardinalityAgg(t *testing.T) {
 	bodyJSON := assert.MarshalWithoutError(t, a)
 	assert.Equal(t, "{\"cardinality\":{\"field\":\"price\"},\"meta\":{\"k1\":\"v1\",\"k2\":\"v2\"}}", bodyJSON)
 }
-
-func Test_CardinalityAgg_should_have_Aggs_method(t *testing.T) {
-	t.Parallel()
-	// Given
-	a := es.CardinalityAgg("price")
-
-	// When Then
-	assert.NotNil(t, a.Aggs)
-}
-
-func Test_Aggs_should_add_aggs_field_into_CardinalityAgg_when_not_empty(t *testing.T) {
-	t.Parallel()
-	// Given
-	a := es.CardinalityAgg("price").Aggs(es.Agg("cardinality_stock", es.CardinalityAgg("stock")))
-
-	// When Then
-	assert.NotNil(t, a)
-	bodyJSON := assert.MarshalWithoutError(t, a)
-	// nolint:golint,lll
-	assert.Equal(t, "{\"aggs\":{\"cardinality_stock\":{\"cardinality\":{\"field\":\"stock\"}}},\"cardinality\":{\"field\":\"price\"}}", bodyJSON)
-}
-
-func Test_Aggs_should_not_add_aggs_field_into_CardinalityAgg_when_it_is_empty(t *testing.T) {
-	t.Parallel()
-	// Given
-	a := es.CardinalityAgg("price").Aggs(nil)
-
-	// When Then
-	assert.NotNil(t, a)
-	bodyJSON := assert.MarshalWithoutError(t, a)
-	assert.Equal(t, "{\"cardinality\":{\"field\":\"price\"}}", bodyJSON)
-}

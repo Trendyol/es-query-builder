@@ -118,34 +118,3 @@ func Test_Meta_should_add_meta_field_into_MinAgg(t *testing.T) {
 	bodyJSON := assert.MarshalWithoutError(t, a)
 	assert.Equal(t, "{\"meta\":{\"k1\":\"v1\",\"k2\":\"v2\"},\"min\":{\"field\":\"price\"}}", bodyJSON)
 }
-
-func Test_MinAgg_should_have_Aggs_method(t *testing.T) {
-	t.Parallel()
-	// Given
-	a := es.MinAgg("price")
-
-	// When Then
-	assert.NotNil(t, a.Aggs)
-}
-
-func Test_Aggs_should_add_aggs_field_into_MinAgg_when_not_empty(t *testing.T) {
-	t.Parallel()
-	// Given
-	a := es.MinAgg("price").Aggs(es.Agg("min_stock", es.MinAgg("stock")))
-
-	// When Then
-	assert.NotNil(t, a)
-	bodyJSON := assert.MarshalWithoutError(t, a)
-	assert.Equal(t, "{\"aggs\":{\"min_stock\":{\"min\":{\"field\":\"stock\"}}},\"min\":{\"field\":\"price\"}}", bodyJSON)
-}
-
-func Test_Aggs_should_not_add_aggs_field_into_MinAgg_when_it_is_empty(t *testing.T) {
-	t.Parallel()
-	// Given
-	a := es.MinAgg("price").Aggs(nil)
-
-	// When Then
-	assert.NotNil(t, a)
-	bodyJSON := assert.MarshalWithoutError(t, a)
-	assert.Equal(t, "{\"min\":{\"field\":\"price\"}}", bodyJSON)
-}

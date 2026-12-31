@@ -118,34 +118,3 @@ func Test_Meta_should_add_meta_field_into_AvgAgg(t *testing.T) {
 	bodyJSON := assert.MarshalWithoutError(t, a)
 	assert.Equal(t, "{\"avg\":{\"field\":\"price\"},\"meta\":{\"k1\":\"v1\",\"k2\":\"v2\"}}", bodyJSON)
 }
-
-func Test_AvgAgg_should_have_Aggs_method(t *testing.T) {
-	t.Parallel()
-	// Given
-	a := es.AvgAgg("price")
-
-	// When Then
-	assert.NotNil(t, a.Aggs)
-}
-
-func Test_Aggs_should_add_aggs_field_into_AvgAgg_when_not_empty(t *testing.T) {
-	t.Parallel()
-	// Given
-	a := es.AvgAgg("price").Aggs(es.Agg("avg_stock", es.AvgAgg("stock")))
-
-	// When Then
-	assert.NotNil(t, a)
-	bodyJSON := assert.MarshalWithoutError(t, a)
-	assert.Equal(t, "{\"aggs\":{\"avg_stock\":{\"avg\":{\"field\":\"stock\"}}},\"avg\":{\"field\":\"price\"}}", bodyJSON)
-}
-
-func Test_Aggs_should_not_add_aggs_field_into_AvgAgg_when_it_is_empty(t *testing.T) {
-	t.Parallel()
-	// Given
-	a := es.AvgAgg("price").Aggs(nil)
-
-	// When Then
-	assert.NotNil(t, a)
-	bodyJSON := assert.MarshalWithoutError(t, a)
-	assert.Equal(t, "{\"avg\":{\"field\":\"price\"}}", bodyJSON)
-}

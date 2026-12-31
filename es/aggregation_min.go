@@ -110,25 +110,6 @@ func (min minAggType) Meta(key string, value any) minAggType {
 	return min
 }
 
-// Aggs adds sub-aggregations to the min aggregation.
-//
-// This allows performing additional calculations on top of the min aggregation.
-//
-// Example usage:
-//
-//	agg := es.MinAgg("price").Aggs(es.Agg("price_distribution", es.HistogramAgg("price", 10)))
-//	// agg now contains an es.minAggType object with a histogram sub-aggregation.
-//
-// Parameters:
-//   - aggs: A variadic list of aggsType representing the sub-aggregations.
-//
-// Returns:
-//
-//	An es.minAggType object with the specified sub-aggregations added.
-func (min minAggType) Aggs(aggs ...aggsType) minAggType {
-	return genericPutAggsInRoot(min, aggs)
-}
-
 func (min minAggType) putInTheField(key string, value any) minAggType {
 	return genericPutInTheField(min, "min", key, value)
 }

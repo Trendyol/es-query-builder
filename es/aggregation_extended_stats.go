@@ -111,25 +111,6 @@ func (extendedStats extendedStatsAggType) Meta(key string, value any) extendedSt
 	return extendedStats
 }
 
-// Aggs adds sub-aggregations to the extended stats aggregation.
-//
-// This allows performing additional calculations on top of the extended stats aggregation.
-//
-// Example usage:
-//
-//	agg := es.ExtendedStatsAgg("price").Aggs(es.Agg("price_distribution", es.HistogramAgg("price", 10)))
-//	// agg now contains an es.extendedStatsAggType object with a histogram sub-aggregation.
-//
-// Parameters:
-//   - aggs: A variadic list of aggsType representing the sub-aggregations.
-//
-// Returns:
-//
-//	An es.extendedStatsAggType object with the specified sub-aggregations added.
-func (extendedStats extendedStatsAggType) Aggs(aggs ...aggsType) extendedStatsAggType {
-	return genericPutAggsInRoot(extendedStats, aggs)
-}
-
 func (extendedStats extendedStatsAggType) putInTheField(key string, value any) extendedStatsAggType {
 	return genericPutInTheField(extendedStats, "extended_stats", key, value)
 }
