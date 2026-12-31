@@ -47,8 +47,8 @@ func TestSuiteES_v8_15_0(t *testing.T) {
 	suite.Run(t, &testSuite{esImage: container.ElasticsearchImage_v8_15_0})
 }
 
-func TestSuiteES_v8_17_18(t *testing.T) {
-	suite.Run(t, &testSuite{esImage: container.ElasticsearchImage_v8_17_18})
+func TestSuiteES_v8_17_10(t *testing.T) {
+	suite.Run(t, &testSuite{esImage: container.ElasticsearchImage_v8_17_10})
 }
 
 func TestSuiteES_v9_0_0(t *testing.T) {
