@@ -100,27 +100,6 @@ func (m multiMatchType) Boost(boost float64) multiMatchType {
 	return m.putInTheField("boost", boost)
 }
 
-// CutoffFrequency sets the "cutoff_frequency" field in the multi-match query.
-//
-// This method specifies the cutoff frequency for low-frequency terms in the query.
-// Terms with a document frequency below this value are ignored, which can be useful
-// for reducing the impact of noise in the query.
-//
-// Example usage:
-//
-//	m := es.MultiMatch("es-query-builder").CutoffFrequency(0.01)
-//	// m now has a "cutoff_frequency" field set to 0.01 in the multi-match query object.
-//
-// Parameters:
-//   - cutoffFrequency: A float64 value representing the cutoff frequency for low-frequency terms.
-//
-// Returns:
-//
-//	The updated es.multiMatchType object with the "cutoff_frequency" field set to the specified value.
-func (m multiMatchType) CutoffFrequency(cutoffFrequency float64) multiMatchType {
-	return m.putInTheField("cutoff_frequency", cutoffFrequency)
-}
-
 // Fields sets the "fields" field in the multi-match query.
 //
 // This method specifies the fields to be targeted by the multi-match query. It allows
