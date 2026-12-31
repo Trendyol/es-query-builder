@@ -28,6 +28,19 @@ func Test_Terms_should_create_json_with_terms_field_inside_query(t *testing.T) {
 	assert.Equal(t, "{\"query\":{\"terms\":{\"key\":[\"value1\",\"value2\",\"value3\"]}}}", bodyJSON)
 }
 
+func Test_Terms_should_marshal_numeric_primitive_values(t *testing.T) {
+	t.Parallel()
+	// Given
+	query := es.NewQuery(
+		es.Terms("key", 1, 2, 3),
+	)
+
+	// When Then
+	assert.NotNil(t, query)
+	bodyJSON := assert.MarshalWithoutError(t, query)
+	assert.Equal(t, "{\"query\":{\"terms\":{\"key\":[1,2,3]}}}", bodyJSON)
+}
+
 func Test_Terms_method_should_create_termsType(t *testing.T) {
 	t.Parallel()
 	// Given
@@ -73,7 +86,7 @@ func Test_TermsArray_should_create_json_with_terms_field_inside_query(t *testing
 	t.Parallel()
 	// Given
 	query := es.NewQuery(
-		es.TermsArray("key", []any{"value1", "value2", "value3"}),
+		es.TermsArray("key", []string{"value1", "value2", "value3"}),
 	)
 
 	// When Then
@@ -82,10 +95,23 @@ func Test_TermsArray_should_create_json_with_terms_field_inside_query(t *testing
 	assert.Equal(t, "{\"query\":{\"terms\":{\"key\":[\"value1\",\"value2\",\"value3\"]}}}", bodyJSON)
 }
 
+func Test_TermsArray_should_marshal_numeric_primitive_values(t *testing.T) {
+	t.Parallel()
+	// Given
+	query := es.NewQuery(
+		es.TermsArray("key", []int{1, 2, 3}),
+	)
+
+	// When Then
+	assert.NotNil(t, query)
+	bodyJSON := assert.MarshalWithoutError(t, query)
+	assert.Equal(t, "{\"query\":{\"terms\":{\"key\":[1,2,3]}}}", bodyJSON)
+}
+
 func Test_TermsArray_method_should_create_termsType(t *testing.T) {
 	t.Parallel()
 	// Given
-	b := es.TermsArray("key", []any{"value1", "value2", "value3"})
+	b := es.TermsArray("key", []string{"value1", "value2", "value3"})
 
 	// Then
 	assert.NotNil(t, b)
